@@ -79,7 +79,10 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
           Shipping and tax calculated at checkout.
         </p>
       </dl>
-      <details className="receipt-codes">
+      <details
+        className="receipt-codes"
+        open={(cart?.discountCodes?.length ?? 0) > 0 || undefined}
+      >
         <summary>HAVE A CODE?</summary>
         <CartDiscounts
           discountCodes={cart?.discountCodes}
@@ -167,6 +170,13 @@ function CartDiscounts({
     discountCodes
       ?.filter((discount) => discount.applicable)
       ?.map(({code}) => code) || [];
+  // Codes don't stack with the bulk ladder; Shopify keeps the bigger saving.
+  // Keep the code on the cart (it applies again if the basket shrinks) and say
+  // why it isn't counting, instead of dropping it silently.
+  const parked: string[] =
+    discountCodes
+      ?.filter((discount) => !discount.applicable)
+      ?.map(({code}) => code) || [];
 
   return (
     <section aria-label="Discounts">
@@ -190,8 +200,16 @@ function CartDiscounts({
         </div>
       </dl>
 
+      {parked.length > 0 && (
+        <p className="receipt-note" role="status">
+          CODE {parked.join(', ').toUpperCase()} IS ON FILE BUT NOT COUNTING:
+          codes don&rsquo;t stack with the bulk ladder, so you get whichever
+          saves more. Right now, that&rsquo;s the ladder.
+        </p>
+      )}
+
       {/* Show an input to apply a discount */}
-      <UpdateDiscountForm discountCodes={codes}>
+      <UpdateDiscountForm discountCodes={[...codes, ...parked]}>
         <div>
           <label htmlFor={discountCodeInputId} className="sr-only">
             Discount code

@@ -657,7 +657,7 @@ function ExpressCheckout({
 
   return (
     <div className="pdp-express mt-3">
-      <p className="label-type mb-1 text-center text-ink/40">— OR EXPRESS —</p>
+      <p className="label-type mb-1 text-center text-ink/70">— OR EXPRESS —</p>
       <ShopPayButton
         variantIds={[variantId]}
         storeDomain={domain}

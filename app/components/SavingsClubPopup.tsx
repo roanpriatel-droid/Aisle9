@@ -42,6 +42,13 @@ export function SavingsClubPopup() {
     if (SKIP_PATHS.test(pathname) || readSeen()) return;
     const show = () => {
       if (readSeen()) return;
+      // Never interrupt someone who is already buying: basket open, a menu
+      // open, or items in the basket. Not marked seen — it can show later.
+      if (
+        document.querySelector('.overlay.expanded') ||
+        document.querySelector('.basket-link.has-items')
+      )
+        return;
       markSeen();
       setOpen(true);
     };
