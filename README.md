@@ -69,6 +69,26 @@ workflow `oxygen-deployment-1000186400.yml`) · catalog from the Printify shop
 Used only server-side (`app/lib/admin.server.ts`) to save email signups and
 complaints. Without them the forms still respond, but nothing is saved.
 
+## Pricing & margin policy (set 2026-11-30)
+
+Target: **at least 40% profit after everything** (product cost, Printify US
+shipping, Shopify fees at 2.9% + $0.30) on every possible US cart, including
+the 30% ladder tier with free shipping at $100.
+
+| Item | Printify cost | Price |
+|---|---|---|
+| S–XL tee | $10.05 | $36 |
+| 2XL tee | $11.90 | $38 |
+| 3XL tee | $13.10 | $42 |
+| "Read Back Of Shirt" (front + back print) | $16.48 | $52 |
+
+US shipping cost: $4.49 first item + $2.09 each extra (Printify). Worst case
+across all size mixes of 1–12 shirts is ~42% (four 2XL shirts). Prices live in
+Printify (published to Shopify as variants only). If Printify costs change,
+re-run the check before touching the ladder or the $100 free-shipping line.
+International shipping is only safe if the Shopify rates are at or above
+Printify's cost (CA $9.69+$4.39, ROW $10.39+$4.00, EU $13.49+$4.00, AU $12.99+$4.99).
+
 ## Launch checklist (admin-only — cannot be done via API)
 
 - [ ] **US (and international) checkout — #1 blocker**: only Canadian buyers

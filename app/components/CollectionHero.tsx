@@ -110,7 +110,7 @@ export function CollectionHero({
                       loading="eager"
                       sizes="(min-width: 64em) 20vw, 50vw"
                     />
-                    <span className="price-gun">$36</span>
+                    <span className="price-gun">$36+</span>
                   </Link>
                 );
               })}

@@ -7,7 +7,7 @@
  */
 export const SITE_NAME = 'AISLE 9';
 export const DEFAULT_DESCRIPTION =
-  'Funny t-shirts and deadpan graphic tees from a big-box store that does not exist. Every shirt $36, printed to order. Buy 2 save 10%, 4+ save 30%.';
+  'Funny t-shirts and deadpan graphic tees from a big-box store that does not exist. Shirts from $36, printed to order. Buy 2 save 10%, 4+ save 30%.';
 
 /** Root-loader origin from meta() `matches`, for absolute social URLs. */
 type MetaMatches = ReadonlyArray<{id?: string; data?: unknown} | undefined>;

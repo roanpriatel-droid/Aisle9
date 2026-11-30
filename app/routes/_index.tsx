@@ -25,7 +25,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
     title: 'Funny T-Shirts & Ironic Graphic Tees | AISLE 9',
     fullTitle: true,
     description:
-      'Deadpan funny t-shirts from a big-box store that does not exist. 375 ironic graphic tees, $36 each, printed to order. Buy 2 save 10%, 4+ save 30%.',
+      'Deadpan funny t-shirts from a big-box store that does not exist. 375 ironic graphic tees, from $36, printed to order. Buy 2 save 10%, 4+ save 30%.',
     path: '/',
   });
 };

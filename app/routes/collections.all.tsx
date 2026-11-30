@@ -15,7 +15,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
     matches,
     title: 'All Funny T-Shirts',
     description:
-      'Every funny t-shirt in the store: 375 deadpan graphic tees across nine aisles. $36 each. Buy 2 save 10%, 3 save 20%, 4+ save 30%.',
+      'Every funny t-shirt in the store: 375 deadpan graphic tees across nine aisles. From $36. Buy 2 save 10%, 3 save 20%, 4+ save 30%.',
     path: '/collections/all',
   });
 };
@@ -67,7 +67,7 @@ export default function Collection() {
         marker="13"
         eyebrow="FRONT OF STORE · FULL INVENTORY"
         title="Everything on the shelf."
-        blurb="The complete stock, in no particular order of importance, because none of it is important. Every shirt $36; the bulk ladder works across all of it."
+        blurb="The complete stock, in no particular order of importance, because none of it is important. Shirts from $36; the bulk ladder works across all of it."
         countText="EVERY AISLE · ONE SHELF"
         products={products.nodes}
         crumbs={[

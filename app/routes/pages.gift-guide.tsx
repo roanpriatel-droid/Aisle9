@@ -110,7 +110,7 @@ export default function GiftGuide() {
         marker="GIFT"
         eyebrow="SEASONAL · GIFT DEPARTMENT"
         title={heading.replace(/\.?$/, '.')}
-        blurb="Shop by person, by budget, or by how badly you know them. Every shirt is $36, and every extra shirt costs less."
+        blurb="Shop by person, by budget, or by how badly you know them. Shirts start at $36, and every extra shirt costs less."
         countText={
           beforeCutoff ? HOLIDAY_CUTOFF.label : 'SHOP BY RECIPIENT BELOW'
         }

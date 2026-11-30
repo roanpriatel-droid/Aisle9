@@ -16,7 +16,7 @@ export const meta: Route.MetaFunction = ({data, params, matches}) => {
   return seoMeta({
     matches,
     title,
-    description: `${title} for AISLE 9: the terms that govern buying a $36 shirt from a store that does not exist. Plainly stated.`,
+    description: `${title} for AISLE 9: the terms that govern buying a shirt from a store that does not exist. Plainly stated.`,
     path: `/policies/${params.handle}`,
   });
 };

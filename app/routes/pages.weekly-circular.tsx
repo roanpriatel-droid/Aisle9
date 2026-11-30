@@ -11,7 +11,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
     matches,
     title: 'Weekly Circular — Funny Shirts This Week',
     description:
-      'The AISLE 9 weekly circular: every department laid out with price tags. Every shirt $36, bulk discount applied automatically at checkout.',
+      'The AISLE 9 weekly circular: every department laid out with price tags. Shirts from $36, bulk discount applied automatically at checkout.',
     path: '/pages/weekly-circular',
   });
 };

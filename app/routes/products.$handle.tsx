@@ -81,7 +81,7 @@ export const meta: Route.MetaFunction = ({data, matches}) => {
   const title = product?.title ?? '';
   const description =
     product?.seo?.description ||
-    `“${title}” — a funny graphic t-shirt from AISLE 9. Unisex heavy cotton, S–3XL, printed to order. $36; buy 2+ and save up to 30%.`;
+    `“${title}” — a funny graphic t-shirt from AISLE 9. Unisex heavy cotton, S–3XL, printed to order. From $36; buy 2+ and save up to 30%.`;
   const image = data?.previewImageUrl;
   return [
     ...seoMeta({

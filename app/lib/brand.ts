@@ -300,7 +300,7 @@ export const PA_ANNOUNCEMENTS = [
   'ATTENTION SHOPPERS: NEW STOCK WEEKLY. NO OCCASION.',
   'CLEANUP ON AISLE 9. AGAIN.',
   'THE OWNER OF A LIFE LEFT UNEXAMINED, PLEASE RETURN TO AISLE 3.',
-  'ATTENTION SHOPPERS: EVERY SHIRT IS $36. NOBODY REMEMBERS WHY.',
+  'ATTENTION SHOPPERS: SHIRTS START AT $36. NOBODY REMEMBERS WHY.',
   'WILL THE CUSTOMER WHO KNOWS WHAT THEY WANT PLEASE REPORT TO ANY REGISTER.',
 ] as const;
 
@@ -593,7 +593,7 @@ export const STORE_INFO = {
     },
     {
       title: 'TRANSPARENCY',
-      body: 'Every shirt is $36. We do not know why. We have stopped asking.',
+      body: 'Shirts start at $36. Larger sizes cost a little more, because there is more shirt. We have stopped asking about the rest.',
     },
     {
       title: 'SUSTAINABILITY',
@@ -709,7 +709,7 @@ export function storeFacts(live: {items?: number; departments?: number}) {
     {k: 'HEADQUARTERS', v: 'AISLE 9', live: false},
     {k: 'ITEMS ON THE FLOOR', v: n(live.items), live: true},
     {k: 'DEPARTMENTS', v: n(live.departments), live: true},
-    {k: 'PRICE OF EVERY ITEM', v: `$${BASE_PRICE}`, live: false},
+    {k: 'STARTING PRICE', v: `$${BASE_PRICE}`, live: false},
     {k: 'EMPLOYEES', v: '1 (SEE §6)', live: false},
     {k: 'ANNUAL FOOT TRAFFIC', v: 'YOU, JUST NOW', live: false},
     {k: 'RETURN POLICY', v: '30 DAYS', live: false},
@@ -735,7 +735,7 @@ export const CONTACT = {
   natures: [
     'MY ORDER',
     'A SIZING DISPUTE',
-    'EVERYTHING IS $36',
+    'EVERYTHING STARTS AT $36',
     'A SHIRT SAID SOMETHING TRUE',
     'GENERAL GRIEVANCE',
     'A COMPLIMENT (RARE)',
@@ -844,7 +844,7 @@ export const SERVICE_DESK = {
 export const WEEKLY_CIRCULAR = {
   eyebrow: 'THIS WEEK ONLY · WHILE SUPPLIES CONCEPTUALLY LAST',
   heading: 'WEEKLY CIRCULAR',
-  sub: 'The AISLE 9 flyer. Everything below is available now, priced at $36, and subject to the bulk ladder the moment a second shirt joins the first.',
+  sub: 'The AISLE 9 flyer. Everything below is available now, priced from $36, and subject to the bulk ladder the moment a second shirt joins the first.',
   validity: 'PRICES VALID: THIS WEEK, LAST WEEK, PROBABLY NEXT WEEK',
   disclaimer:
     'No rain checks. No substitutions we would not have made anyway. Prices as marked. The bulk discount applies itself at checkout.',

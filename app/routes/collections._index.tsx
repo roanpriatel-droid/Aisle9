@@ -8,7 +8,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
     matches,
     title: 'All Departments — Funny T-Shirt Aisles',
     description:
-      'Every department at AISLE 9: nine themed aisles of deadpan graphic tees plus best sellers, new arrivals and matching sets. Every shirt $36.',
+      'Every department at AISLE 9: nine themed aisles of deadpan graphic tees plus best sellers, new arrivals and matching sets. Shirts from $36.',
     path: '/collections',
   });
 };

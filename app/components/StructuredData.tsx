@@ -35,7 +35,7 @@ export function SiteJsonLd() {
             url: base,
             slogan: 'NOTHING YOU NEED.',
             description:
-              'AISLE 9 sells deadpan funny graphic t-shirts, printed to order in the USA. Every shirt is $36; buy 2 save 10%, 3 save 20%, 4+ save 30%.',
+              'AISLE 9 sells deadpan funny graphic t-shirts, printed to order in the USA. Shirts from $36 (2XL $38, 3XL $42); buy 2 save 10%, 3 save 20%, 4+ save 30%.',
             logo: `${origin}/favicon.svg`,
             contactPoint: {
               '@type': 'ContactPoint',

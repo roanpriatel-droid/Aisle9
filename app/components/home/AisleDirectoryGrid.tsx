@@ -39,7 +39,7 @@ export function AisleDirectoryGrid({
             </h2>
           </div>
           <p className="max-w-sm text-ink/70">
-            Nine departments, numbered as posted. Every shirt is $36 and the
+            Nine departments, numbered as posted. Shirts start at $36 and the
             bulk ladder works across all of them.
           </p>
         </div>

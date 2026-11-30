@@ -15,7 +15,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
     matches,
     title: 'About AISLE 9 — The Store That Does Not Exist',
     description:
-      'AISLE 9 is a big-box store that does not exist, selling deadpan graphic tees that do. Printed to order in the USA. Every shirt is $36.',
+      'AISLE 9 is a big-box store that does not exist, selling deadpan graphic tees that do. Printed to order in the USA. Shirts start at $36.',
     path: '/pages/about',
   });
 };

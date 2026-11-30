@@ -24,11 +24,11 @@ export function CampaignHero({shelf}: {shelf: Promise<ShelfData | null>}) {
         <span className="entrance-sign-dot" />
         <div className="entrance-sign-track">
           <span className="entrance-sign-text">
-            AISLE 9 · NOW OPEN · NOTHING YOU NEED · EVERY SHIRT $36 · NEW STOCK
+            AISLE 9 · NOW OPEN · NOTHING YOU NEED · SHIRTS FROM $36 · NEW STOCK
             WEEKLY · WELCOME, ALLEGEDLY ·&nbsp;
           </span>
           <span className="entrance-sign-text">
-            AISLE 9 · NOW OPEN · NOTHING YOU NEED · EVERY SHIRT $36 · NEW STOCK
+            AISLE 9 · NOW OPEN · NOTHING YOU NEED · SHIRTS FROM $36 · NEW STOCK
             WEEKLY · WELCOME, ALLEGEDLY ·&nbsp;
           </span>
         </div>
@@ -87,7 +87,7 @@ export function CampaignHero({shelf}: {shelf: Promise<ShelfData | null>}) {
             </div>
             <dl className="campaign-facts">
               <div>
-                <dt>EVERY SHIRT</dt>
+                <dt>SHIRTS FROM</dt>
                 <dd>$36</dd>
               </div>
               <div>
@@ -199,7 +199,7 @@ function Endcap({products}: {products: ShelfProduct[]}) {
             loading="eager"
             sizes="(min-width: 64em) 26vw, 60vw"
           />
-          <span className="price-gun">$36</span>
+          <span className="price-gun">$36+</span>
         </Link>
       ))}
       <span className="endcap-shelf" />
