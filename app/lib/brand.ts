@@ -760,12 +760,15 @@ export const CONTACT = {
 } as const;
 
 /**
- * Countries Shopify lists as sellable but where no shipping rate exists, so a
- * checkout there would dead-end at "shipping not available". Verified against
- * the Storefront API on 2026-12-02 (every other sellable country has a rate).
+ * Countries Shopify lists as sellable that we can't actually deliver to.
+ * Verified 2026-12-02 against Shopify's Storefront API (rates) and Printify's
+ * shipping calculator (fulfillment) for all 218 sellable countries:
+ *  - KW: Printify ships there, but Shopify has no shipping rate (dead-end checkout).
+ *  - BQ, CW: Shopify has a rate, but Printify cannot fulfil (would be an order we can't send).
  * Countries Shopify does not sell to at all (UK, Russia, ...) are detected live.
+ * Ideally remove these in Shopify Markets too; this is the storefront safety net.
  */
-export const NO_SHIPPING_COUNTRIES: readonly string[] = ['KW'];
+export const NO_SHIPPING_COUNTRIES: readonly string[] = ['KW', 'BQ', 'CW'];
 
 /** Shown when the visitor's country can't be shipped to. */
 export const REGION_BLOCK = {

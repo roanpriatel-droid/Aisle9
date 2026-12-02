@@ -69,25 +69,36 @@ workflow `oxygen-deployment-1000186400.yml`) · catalog from the Printify shop
 Used only server-side (`app/lib/admin.server.ts`) to save email signups and
 complaints. Without them the forms still respond, but nothing is saved.
 
-## Pricing & margin policy (set 2026-11-30)
+## Pricing & margin policy (set 2026-11-30, revised 2026-12-02)
 
-Target: **at least 40% profit after everything** (product cost, Printify US
+Target: **at least 40% profit after everything** (product cost, Printify
 shipping, Shopify fees at 2.9% + $0.30) on every possible US cart, including
 the 30% ladder tier with free shipping at $100.
 
 | Item | Printify cost | Price |
 |---|---|---|
 | S–XL tee | $10.05 | $36 |
-| 2XL tee | $11.90 | $38 |
+| 2XL tee | $11.90 | $39 |
 | 3XL tee | $13.10 | $42 |
-| "Read Back Of Shirt" (front + back print) | $16.48 | $52 |
+| "Read Back Of Shirt" (front + back print) S–XL / 2XL / 3XL | $16.48 / $18.33 / $19.53 | $52 / $56 / $58 |
 
-US shipping cost: $4.49 first item + $2.09 each extra (Printify). Worst case
-across all size mixes of 1–12 shirts is ~42% (four 2XL shirts). Prices live in
-Printify (published to Shopify as variants only). If Printify costs change,
-re-run the check before touching the ladder or the $100 free-shipping line.
-International shipping is only safe if the Shopify rates are at or above
-Printify's cost (CA $9.69+$4.39, ROW $10.39+$4.00, EU $13.49+$4.00, AU $12.99+$4.99).
+Printify's own shipping calculator (`POST /shops/{id}/orders/shipping.json`,
+"standard") is the source of truth for shipping cost: US $5.35 first + $2.40
+each extra, CA $9.69 + $4.39, AU $12.99 + $4.99, EU $13.49 + $4.00, rest of
+world $10.39 + $4.00. Worst case across all size mixes of 1–12 shirts is ~41%
+(four 3XL back-print shirts). If Printify costs change, re-run the check
+before touching the ladder or the $100 free-shipping line.
+
+**Shopify shipping rates should match Printify's.** At last check US was
+$4.95 + $2.40 (should be $5.35 + $2.40) and all other zones matched exactly.
+
+## Where we can ship (checked 2026-12-02)
+
+Shopify sells to 218 countries. Printify can fulfil 216 of them. Mismatches:
+Kuwait (no Shopify rate), Bonaire and Curaçao (Printify can't fulfil). The
+storefront blocks add-to-cart/checkout and shows a banner for these and for
+any country Shopify doesn't sell to (`NO_SHIPPING_COUNTRIES` in `brand.ts`).
+To fully close the gap, remove KW/BQ/CW from Shopify Markets (admin only).
 
 ## Launch checklist (admin-only — cannot be done via API)
 
