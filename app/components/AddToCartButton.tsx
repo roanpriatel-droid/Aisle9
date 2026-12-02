@@ -1,5 +1,7 @@
 import {type FetcherWithComponents} from 'react-router';
 import {CartForm, type OptimisticCartLineInput} from '@shopify/hydrogen';
+import {REGION_BLOCK} from '~/lib/brand';
+import {useShippingStatus} from '~/lib/shipping';
 
 export function AddToCartButton({
   analytics,
@@ -14,6 +16,7 @@ export function AddToCartButton({
   lines: Array<OptimisticCartLineInput>;
   onClick?: () => void;
 }) {
+  const {canShip} = useShippingStatus();
   return (
     <CartForm route="/cart" inputs={{lines}} action={CartForm.ACTIONS.LinesAdd}>
       {(fetcher: FetcherWithComponents<any>) => (
@@ -27,9 +30,9 @@ export function AddToCartButton({
             className="btn w-full disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
             onClick={onClick}
-            disabled={disabled ?? fetcher.state !== 'idle'}
+            disabled={!canShip || (disabled ?? fetcher.state !== 'idle')}
           >
-            {children}
+            {canShip ? children : REGION_BLOCK.addToCart}
           </button>
         </>
       )}

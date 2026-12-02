@@ -12,6 +12,7 @@ import {
 } from 'react-router';
 import type {Route} from './+types/root';
 import favicon from '~/assets/favicon.svg';
+import {computeShippingStatus} from '~/lib/shipping';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
@@ -106,17 +107,32 @@ export async function loader(args: Route.LoaderArgs) {
 async function loadCriticalData({context}: Route.LoaderArgs) {
   const {storefront} = context;
 
-  const [header] = await Promise.all([
+  const [header, sellable] = await Promise.all([
     storefront.query(HEADER_QUERY, {
       cache: storefront.CacheLong(),
       variables: {
         headerMenuHandle: 'main-menu', // Adjust to your header menu handle
       },
     }),
-    // Add other queries here, so that they are loaded in parallel
+    // Countries Shopify will sell to (cached). Used to warn visitors from
+    // regions we can't ship to before they hit a dead-end checkout.
+    storefront
+      .query(SELLABLE_COUNTRIES_QUERY, {cache: storefront.CacheLong()})
+      .then(
+        (d: unknown) =>
+          (
+            d as {
+              localization?: {availableCountries?: Array<{isoCode: string}>};
+            }
+          ).localization?.availableCountries?.map((c) => c.isoCode) ?? null,
+      )
+      .catch(() => null),
   ]);
 
-  return {header};
+  return {
+    header,
+    shipping: computeShippingStatus(storefront.i18n.country, sellable),
+  };
 }
 
 /**
@@ -310,3 +326,13 @@ function NotFoundAisle() {
     </div>
   );
 }
+
+const SELLABLE_COUNTRIES_QUERY = `
+  query SellableCountries {
+    localization {
+      availableCountries {
+        isoCode
+      }
+    }
+  }
+` as const;

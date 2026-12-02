@@ -1,3 +1,5 @@
+import {REGION_BLOCK} from '~/lib/brand';
+import {useShippingStatus} from '~/lib/shipping';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import type {CartLayout} from '~/components/CartMain';
 import {CartForm, Money, type OptimisticCart} from '@shopify/hydrogen';
@@ -146,7 +148,20 @@ function FreeShippingMeter({
 }
 
 function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
+  const {canShip} = useShippingStatus();
   if (!checkoutUrl) return null;
+  if (!canShip) {
+    return (
+      <div className="cart-checkout-actions">
+        <p role="alert" className="label-type font-bold text-ink">
+          {REGION_BLOCK.cart}
+        </p>
+        <button className="btn block w-full opacity-50" disabled type="button">
+          CHECKOUT UNAVAILABLE
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="cart-checkout-actions">

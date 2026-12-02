@@ -15,6 +15,7 @@ import {
 } from '~/components/SearchFormPredictive';
 import {SearchResultsPredictive} from '~/components/SearchResultsPredictive';
 import {AnnouncementBar} from '~/components/brand/AnnouncementBar';
+import {ShippingNotice} from '~/components/ShippingNotice';
 import {SavingsClubPopup} from '~/components/SavingsClubPopup';
 import {RevealObserver} from '~/components/RevealObserver';
 import {NavProgress} from '~/components/NavProgress';
@@ -47,6 +48,7 @@ export function PageLayout({
       <SearchAside />
       <MobileMenuAside />
       <AnnouncementBar />
+      <ShippingNotice />
       {header && (
         <Header
           header={header}

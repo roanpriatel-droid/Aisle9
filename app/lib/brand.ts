@@ -759,6 +759,22 @@ export const CONTACT = {
   deskNote: 'Prefer email? The desk also reads',
 } as const;
 
+/**
+ * Countries Shopify lists as sellable but where no shipping rate exists, so a
+ * checkout there would dead-end at "shipping not available". Verified against
+ * the Storefront API on 2026-12-02 (every other sellable country has a rate).
+ * Countries Shopify does not sell to at all (UK, Russia, ...) are detected live.
+ */
+export const NO_SHIPPING_COUNTRIES: readonly string[] = ['KW'];
+
+/** Shown when the visitor's country can't be shipped to. */
+export const REGION_BLOCK = {
+  banner: (country: string) =>
+    `ATTENTION SHOPPERS: WE DO NOT SHIP TO ${country} YET. YOU MAY BROWSE. CHECKOUT IS NOT AVAILABLE FROM THIS REGION.`,
+  cart: 'CHECKOUT UNAVAILABLE. WE DO NOT SHIP TO YOUR REGION YET.',
+  addToCart: 'NOT AVAILABLE IN YOUR REGION',
+} as const;
+
 /** SHIPPING & RECEIVING. */
 export const SHIPPING = {
   eyebrow: 'LOGISTICS · DOCK 9',
