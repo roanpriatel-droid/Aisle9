@@ -1,5 +1,5 @@
 import {Suspense} from 'react';
-import {Await, NavLink, useAsyncValue} from 'react-router';
+import {Await, NavLink, useAsyncValue, useNavigate} from 'react-router';
 import {
   type CartViewPayload,
   useAnalytics,
@@ -10,6 +10,7 @@ import {useAside} from '~/components/Aside';
 import {AisleMarker} from '~/components/brand/AisleMarker';
 import {AislesMenu, AisleDirectoryList} from '~/components/AislesMenu';
 import {DEPARTMENTS, VOICE} from '~/lib/brand';
+import {focusSiteSearch} from '~/components/SiteSearch';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -100,10 +101,31 @@ function HeaderMenuMobileToggle() {
 }
 
 function SearchToggle() {
-  const {open} = useAside();
+  const navigate = useNavigate();
   return (
-    <button className="reset" onClick={() => open('search')}>
-      SEARCH
+    <button
+      className="reset header-search-toggle"
+      type="button"
+      aria-label="Search the store"
+      onClick={() => {
+        // Jump to the big search bar; the results page has its own box.
+        if (!focusSiteSearch()) void navigate('/search');
+      }}
+    >
+      <svg
+        aria-hidden
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="square"
+      >
+        <circle cx="10" cy="10" r="6.5" />
+        <path d="M15 15l6 6" />
+      </svg>
+      <span>SEARCH</span>
     </button>
   );
 }

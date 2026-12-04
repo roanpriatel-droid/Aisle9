@@ -1,7 +1,6 @@
 import {useLoaderData} from 'react-router';
 import type {Route} from './+types/search';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
-import {SearchForm} from '~/components/SearchForm';
 import {SearchResults} from '~/components/SearchResults';
 import {
   type RegularSearchReturn,
@@ -45,23 +44,6 @@ export default function SearchPage() {
     <div className="search">
       <p className="label-type text-ink/70">ASK AN ASSOCIATE</p>
       <h1>PRICE CHECK</h1>
-      <SearchForm>
-        {({inputRef}) => (
-          <div className="mt-4 flex max-w-md">
-            <input
-              className="w-full"
-              defaultValue={term}
-              name="q"
-              placeholder="WHAT ARE YOU LOOKING FOR"
-              ref={inputRef}
-              type="search"
-            />
-            <button className="btn shrink-0" type="submit">
-              SEARCH
-            </button>
-          </div>
-        )}
-      </SearchForm>
       {error && <p className="label-type mt-4 text-signage">{error}</p>}
       {!term || !result?.total ? (
         <SearchResults.Empty term={term} />
@@ -258,51 +240,6 @@ async function regularSearch({
  * Predictive search query and fragments
  * (adjust as needed)
  */
-const PREDICTIVE_SEARCH_ARTICLE_FRAGMENT = `#graphql
-  fragment PredictiveArticle on Article {
-    __typename
-    id
-    title
-    handle
-    blog {
-      handle
-    }
-    image {
-      url
-      altText
-      width
-      height
-    }
-    trackingParameters
-  }
-` as const;
-
-const PREDICTIVE_SEARCH_COLLECTION_FRAGMENT = `#graphql
-  fragment PredictiveCollection on Collection {
-    __typename
-    id
-    title
-    handle
-    image {
-      url
-      altText
-      width
-      height
-    }
-    trackingParameters
-  }
-` as const;
-
-const PREDICTIVE_SEARCH_PAGE_FRAGMENT = `#graphql
-  fragment PredictivePage on Page {
-    __typename
-    id
-    title
-    handle
-    trackingParameters
-  }
-` as const;
-
 const PREDICTIVE_SEARCH_PRODUCT_FRAGMENT = `#graphql
   fragment PredictiveProduct on Product {
     __typename
@@ -355,15 +292,6 @@ const PREDICTIVE_SEARCH_QUERY = `#graphql
       query: $term,
       types: $types,
     ) {
-      articles {
-        ...PredictiveArticle
-      }
-      collections {
-        ...PredictiveCollection
-      }
-      pages {
-        ...PredictivePage
-      }
       products {
         ...PredictiveProduct
       }
@@ -372,9 +300,6 @@ const PREDICTIVE_SEARCH_QUERY = `#graphql
       }
     }
   }
-  ${PREDICTIVE_SEARCH_ARTICLE_FRAGMENT}
-  ${PREDICTIVE_SEARCH_COLLECTION_FRAGMENT}
-  ${PREDICTIVE_SEARCH_PAGE_FRAGMENT}
   ${PREDICTIVE_SEARCH_PRODUCT_FRAGMENT}
   ${PREDICTIVE_SEARCH_QUERY_FRAGMENT}
 ` as const;
@@ -397,34 +322,30 @@ async function predictiveSearch({
 
   if (!term) return {type, term, result: getEmptyPredictiveSearchResult()};
 
-  // Predictively search articles, collections, pages, products, and queries (suggestions)
-  const {
-    predictiveSearch: items,
-    errors,
-  }: PredictiveSearchQuery & {errors?: Array<{message: string}>} =
-    await storefront.query(PREDICTIVE_SEARCH_QUERY, {
-      variables: {
-        // customize search options as needed
-        limit,
-        limitScope: 'EACH',
-        term,
-      },
-    });
+  // The store-wide search bar only needs products (and suggestions). Asking for
+  // articles/pages/collections needs extra API scopes and slows the query down.
+  // Any failure degrades to "no results" instead of an error page.
+  try {
+    const {
+      predictiveSearch: items,
+      errors,
+    }: PredictiveSearchQuery & {errors?: Array<{message: string}>} =
+      await storefront.query(PREDICTIVE_SEARCH_QUERY, {
+        variables: {
+          limit,
+          limitScope: 'EACH',
+          term,
+          types: ['PRODUCT', 'QUERY'],
+        },
+      });
 
-  if (errors) {
-    throw new Error(
-      `Shopify API errors: ${errors.map(({message}: {message: string}) => message).join(', ')}`,
-    );
+    if (errors || !items) {
+      return {type, term, result: getEmptyPredictiveSearchResult()};
+    }
+
+    const total = (items.products?.length ?? 0) + (items.queries?.length ?? 0);
+    return {type, term, result: {items, total}};
+  } catch {
+    return {type, term, result: getEmptyPredictiveSearchResult()};
   }
-
-  if (!items) {
-    throw new Error('No predictive search data returned from Shopify API');
-  }
-
-  const total = Object.values(items).reduce(
-    (acc: number, item: Array<unknown>) => acc + item.length,
-    0,
-  );
-
-  return {type, term, result: {items, total}};
 }

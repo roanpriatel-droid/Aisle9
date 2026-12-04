@@ -778,6 +778,28 @@ export const REGION_BLOCK = {
   addToCart: 'NOT AVAILABLE IN YOUR REGION',
 } as const;
 
+/** Store-wide search bar copy. Chips are real shirt titles so they always return results. */
+export const SEARCH_UI = {
+  label: 'STORE DIRECTORY',
+  hint: 'FIND YOUR SHIRT',
+  placeholder: 'WHAT SHIRT ARE YOU LOOKING FOR?',
+  button: 'SEARCH',
+  tryLabel: 'TRY',
+  chips: [
+    'Mall Santa',
+    'Left On Read',
+    'Last Call',
+    'Fluorescent Lighting',
+    'Abandoning My Cart',
+    'Quick Sale',
+  ],
+  loading: 'CHECKING THE SHELVES ...',
+  empty: (term: string) => `NOT STOCKED: "${term}". WE CHECKED THE BACK.`,
+  emptyHelp: 'TRY FEWER WORDS, OR',
+  browseAll: 'BROWSE EVERY SHIRT',
+  seeAll: (term: string) => `SEE ALL RESULTS FOR "${term}"`,
+} as const;
+
 /** SHIPPING & RECEIVING. */
 export const SHIPPING = {
   eyebrow: 'LOGISTICS · DOCK 9',
